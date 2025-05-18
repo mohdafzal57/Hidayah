@@ -1,0 +1,794 @@
+[
+    {
+        "name": "اللهُ",
+        "transliteration": "Allah",
+        "number": 1,
+        "meaning": "The Name of God That Encompasses All The Other Names",
+        "hindiTransliteration": "अल्‍लाह",
+        "hindiMeaning": "ईश्वर का नाम जो अन्य सभी नामों को समाहित करता है"
+    },
+    {
+        "name": "الرَّحْمَنُ",
+        "transliteration": "Ar Rahmaan",
+        "number": 2,
+        "meaning": "The Beneficent",
+        "hindiTransliteration": "अर रहमान",
+        "hindiMeaning": "बहुत महेरबान"
+    },
+    {
+        "name": "الرَّحِيمُ",
+        "transliteration": "Ar Raheem",
+        "number": 3,
+        "meaning": "The Merciful",
+        "hindiTransliteration": "अर रहीम",
+        "hindiMeaning": "निहायत रहम वाला"
+    },
+    {
+        "name": "الْمَلِكُ",
+        "transliteration": "Al Malik",
+        "number": 4,
+        "meaning": "The King / Eternal Lord",
+        "hindiTransliteration": "अल मलिक",
+        "hindiMeaning": "बादशाह"
+    },
+    {
+        "name": "الْقُدُّوسُ",
+        "transliteration": "Al Quddus",
+        "number": 5,
+        "meaning": "The Purest",
+        "hindiTransliteration": "अल कुद्दुस",
+        "hindiMeaning": "पाक ज़ात"
+    },
+    {
+        "name": "السَّلاَمُ",
+        "transliteration": "As Salaam",
+        "number": 6,
+        "meaning": "The Source of Peace",
+        "hindiTransliteration": "अस सलाम",
+        "hindiMeaning": "सलामती वाला"
+    },
+    {
+        "name": "الْمُؤْمِنُ",
+        "transliteration": "Al Mu'min",
+        "number": 7,
+        "meaning": "The inspirer of faith",
+        "hindiTransliteration": "अल मु अमिन",
+        "hindiMeaning": "अमन देने वाला"
+    },
+    {
+        "name": "الْمُهَيْمِنُ",
+        "transliteration": "Al Muhaymin",
+        "number": 8,
+        "meaning": "The Guardian",
+        "hindiTransliteration": "अल मुहयमिन",
+        "hindiMeaning": "निगरानी करने वाला"
+    },
+    {
+        "name": "الْعَزِيزُ",
+        "transliteration": "Al Azeez",
+        "number": 9,
+        "meaning": "The Precious / The Most Mighty",
+        "hindiTransliteration": "अल अज़ीज़",
+        "hindiMeaning": "ग़ालिब"
+    },
+    {
+        "name": "الْجَبَّارُ",
+        "transliteration": "Al Jabbaar",
+        "number": 10,
+        "meaning": "The Compeller",
+        "hindiTransliteration": "अल जब्बार",
+        "hindiMeaning": "नुकसान को पूरा करने वाला"
+    },
+    {
+        "name": "الْمُتَكَبِّرُ",
+        "transliteration": "Al Mutakabbir",
+        "number": 11,
+        "meaning": "The Greatest",
+        "hindiTransliteration": "अल मुतकब्बिर",
+        "hindiMeaning": "बड़ाई वाला"
+    },
+    {
+        "name": "الْخَالِقُ",
+        "transliteration": "Al Khaaliq",
+        "number": 12,
+        "meaning": "The Creator",
+        "hindiTransliteration": "अल खालिक",
+        "hindiMeaning": "पैदा करने वाला"
+    },
+    {
+        "name": "الْبَارِئُ",
+        "transliteration": "Al Baari",
+        "number": 13,
+        "meaning": "The Maker of Order",
+        "hindiTransliteration": "अल बारी",
+        "hindiMeaning": "जान डालने वाला"
+    },
+    {
+        "name": "الْمُصَوِّرُ",
+        "transliteration": "Al Musawwir",
+        "number": 14,
+        "meaning": "The Shaper of Beauty",
+        "hindiTransliteration": "अल मुसव्विर",
+        "hindiMeaning": "सूरतें बनाने वाला"
+    },
+    {
+        "name": "الْغَفَّارُ",
+        "transliteration": "Al Ghaffaar",
+        "number": 15,
+        "meaning": "The Forgiving",
+        "hindiTransliteration": "अल गफ्फार",
+        "hindiMeaning": "बख्शने वाला"
+    },
+    {
+        "name": "الْقَهَّارُ",
+        "transliteration": "Al Qahhaar",
+        "number": 16,
+        "meaning": "The Subduer",
+        "hindiTransliteration": "अल क़हहार",
+        "hindiMeaning": "सब को अपने काबू में रखने वाला"
+    },
+    {
+        "name": "الْوَهَّابُ",
+        "transliteration": "Al Wahhaab",
+        "number": 17,
+        "meaning": "The Giver of All",
+        "hindiTransliteration": "अल वहहाब",
+        "hindiMeaning": "बहुत अता करने वाला"
+    },
+    {
+        "name": "الرَّزَّاقُ",
+        "transliteration": "Ar Razzaaq",
+        "number": 18,
+        "meaning": "The Sustainer",
+        "hindiTransliteration": "अर रज्जाक",
+        "hindiMeaning": "रिजक देने वाला"
+    },
+    {
+        "name": "الْفَتَّاحُ",
+        "transliteration": "Al Fattaah",
+        "number": 19,
+        "meaning": "The Opener",
+        "hindiTransliteration": "अल फतताह",
+        "hindiMeaning": "खोलने वाला"
+    },
+    {
+        "name": "اَلْعَلِيْمُ",
+        "transliteration": "Al 'Aleem",
+        "number": 20,
+        "meaning": "The Knower of all",
+        "hindiTransliteration": "अल अलीम",
+        "hindiMeaning": "खूब जानने वाला"
+    },
+    {
+        "name": "الْقَابِضُ",
+        "transliteration": "Al Qaabid",
+        "number": 21,
+        "meaning": "The Constrictor",
+        "hindiTransliteration": "अल काबिज़",
+        "hindiMeaning": "नपी तुली रोज़ी देने वाला"
+    },
+    {
+        "name": "الْبَاسِطُ",
+        "transliteration": "Al Baasit",
+        "number": 22,
+        "meaning": "The Reliever",
+        "hindiTransliteration": "अल बासित",
+        "hindiMeaning": "रोज़ी को फराख देने वाला"
+    },
+    {
+        "name": "الْخَافِضُ",
+        "transliteration": "Al Khaafid",
+        "number": 23,
+        "meaning": "The Abaser",
+        "hindiTransliteration": "अल खाफिज़",
+        "hindiMeaning": "पस्त करने वाला"
+    },
+    {
+        "name": "الرَّافِعُ",
+        "transliteration": "Ar Raafi'",
+        "number": 24,
+        "meaning": "The Exalter",
+        "hindiTransliteration": "अर राफी",
+        "hindiMeaning": "बलंद करने वाला"
+    },
+    {
+        "name": "الْمُعِزُّ",
+        "transliteration": "Al Mu'iz",
+        "number": 25,
+        "meaning": "The Bestower of Honour",
+        "hindiTransliteration": "अल मुईज़",
+        "hindiMeaning": "इज्ज़त देने वाला"
+    },
+    {
+        "name": "المُذِلُّ",
+        "transliteration": "Al Mudhil",
+        "number": 26,
+        "meaning": "The Humiliator",
+        "hindiTransliteration": "अल मुज़िल",
+        "hindiMeaning": "ज़िल्लत देने वाला"
+    },
+    {
+        "name": "السَّمِيعُ",
+        "transliteration": "As Samee'",
+        "number": 27,
+        "meaning": "The Hearer of all",
+        "hindiTransliteration": "अस समी",
+        "hindiMeaning": "सब कुछ सुनने वाला"
+    },
+    {
+        "name": "الْبَصِيرُ",
+        "transliteration": "Al Baseer",
+        "number": 28,
+        "meaning": "The Seer of all",
+        "hindiTransliteration": "अल बसीर",
+        "hindiMeaning": "सब कुछ देखने वाला"
+    },
+    {
+        "name": "الْحَكَمُ",
+        "transliteration": "Al Hakam",
+        "number": 29,
+        "meaning": "The Judge",
+        "hindiTransliteration": "अल हकम",
+        "hindiMeaning": "फैसला करने वाला"
+    },
+    {
+        "name": "الْعَدْلُ",
+        "transliteration": "Al 'Adl",
+        "number": 30,
+        "meaning": "The Just",
+        "hindiTransliteration": "अल अदल",
+        "hindiMeaning": "अदल करने वाला"
+    },
+    {
+        "name": "اللَّطِيفُ",
+        "transliteration": "Al Lateef",
+        "number": 31,
+        "meaning": "The Subtle One",
+        "hindiTransliteration": "अल लतीफ़",
+        "hindiMeaning": "बारीक बीं"
+    },
+    {
+        "name": "الْخَبِيرُ",
+        "transliteration": "Al Khabeer",
+        "number": 32,
+        "meaning": "The All Aware",
+        "hindiTransliteration": "अल खबीर",
+        "hindiMeaning": "सब से बाखबर"
+    },
+    {
+        "name": "الْحَلِيمُ",
+        "transliteration": "Al Haleem",
+        "number": 33,
+        "meaning": "The Forebearing",
+        "hindiTransliteration": "अल हलीम",
+        "hindiMeaning": "निहायत बुरदबार"
+    },
+    {
+        "name": "الْعَظِيمُ",
+        "transliteration": "Al 'Azeem",
+        "number": 34,
+        "meaning": "The Maginificent",
+        "hindiTransliteration": "अल अज़ीम",
+        "hindiMeaning": "बुज़ुर्ग"
+    },
+    {
+        "name": "الْغَفُورُ",
+        "transliteration": "Al Ghafoor",
+        "number": 35,
+        "meaning": "The Great Forgiver",
+        "hindiTransliteration": "अल गफूर",
+        "hindiMeaning": "गुनाहों को बख्शने वाला"
+    },
+    {
+        "name": "الشَّكُورُ",
+        "transliteration": "Ash Shakoor",
+        "number": 36,
+        "meaning": "The Rewarder of Thankfulness",
+        "hindiTransliteration": "अश शकूर",
+        "hindiMeaning": "कदरदान"
+    },
+    {
+        "name": "الْعَلِيُّ",
+        "transliteration": "Al 'Aliyy",
+        "number": 37,
+        "meaning": "The Highest",
+        "hindiTransliteration": "अल अली",
+        "hindiMeaning": "बहुत बुलंद"
+    },
+    {
+        "name": "الْكَبِيرُ",
+        "transliteration": "Al Kabeer",
+        "number": 38,
+        "meaning": "The Greatest",
+        "hindiTransliteration": "अल कबीर",
+        "hindiMeaning": "बहुत बड़ा"
+    },
+    {
+        "name": "الْحَفِيظُ",
+        "transliteration": "Al Hafeez",
+        "number": 39,
+        "meaning": "The Preserver",
+        "hindiTransliteration": "अल हफीज",
+        "hindiMeaning": "निगेहबान"
+    },
+    {
+        "name": "المُقيِت",
+        "transliteration": "Al Muqeet",
+        "number": 40,
+        "meaning": "The Nourisher",
+        "hindiTransliteration": "अल मुकीत",
+        "hindiMeaning": "सब को रोज़ी व तवानाई देने वाला"
+    },
+    {
+        "name": "الْحسِيبُ",
+        "transliteration": "Al Haseeb",
+        "number": 41,
+        "meaning": "The Reckoner",
+        "hindiTransliteration": "अल हसीब",
+        "hindiMeaning": "काफी"
+    },
+    {
+        "name": "الْجَلِيلُ",
+        "transliteration": "Al Jaleel",
+        "number": 42,
+        "meaning": "The Majestic",
+        "hindiTransliteration": "अल जलील",
+        "hindiMeaning": "बुज़ुर्ग"
+    },
+    {
+        "name": "الْكَرِيمُ",
+        "transliteration": "Al Kareem",
+        "number": 43,
+        "meaning": "The Generous",
+        "hindiTransliteration": "अल करीम",
+        "hindiMeaning": "बेइंतिहा करम करने वाला"
+    },
+    {
+        "name": "الرَّقِيبُ",
+        "transliteration": "Ar Raqeeb",
+        "number": 44,
+        "meaning": "The Watchful One",
+        "hindiTransliteration": "अर रक़ीब",
+        "hindiMeaning": "निगेहबान"
+    },
+    {
+        "name": "الْمُجِيبُ",
+        "transliteration": "Al Mujeeb ",
+        "number": 45,
+        "meaning": "The Responder to Prayer",
+        "hindiTransliteration": "अल मुजीब",
+        "hindiMeaning": "दुआएं सुनने और कुबूल करने वाला"
+    },
+    {
+        "name": "الْوَاسِعُ",
+        "transliteration": "Al Waasi'",
+        "number": 46,
+        "meaning": "The All Comprehending",
+        "hindiTransliteration": "अल वासिऊ",
+        "hindiMeaning": "कुशादगी देने वाला"
+    },
+    {
+        "name": "الْحَكِيمُ",
+        "transliteration": "Al Hakeem",
+        "number": 47,
+        "meaning": "The Perfectly Wise",
+        "hindiTransliteration": "अल हकीम",
+        "hindiMeaning": "हिकमत वाला"
+    },
+    {
+        "name": "الْوَدُودُ",
+        "transliteration": "Al Wudood",
+        "number": 48,
+        "meaning": "The Loving One",
+        "hindiTransliteration": "अल वदूद",
+        "hindiMeaning": "मुहब्बत करने वाला, दोस्त"
+    },
+    {
+        "name": "الْمَجِيدُ",
+        "transliteration": "Al Majeed",
+        "number": 49,
+        "meaning": "The Most Glorious One",
+        "hindiTransliteration": "अल मजीद",
+        "hindiMeaning": "बड़ी शान वाला"
+    },
+    {
+        "name": "الْبَاعِثُ",
+        "transliteration": "Al Baa'ith",
+        "number": 50,
+        "meaning": "The Resurrector",
+        "hindiTransliteration": "अल बाईस",
+        "hindiMeaning": "उठाने वाला"
+    },
+    {
+        "name": "الشَّهِيدُ",
+        "transliteration": "Ash Shaheed",
+        "number": 51,
+        "meaning": "The Witness",
+        "hindiTransliteration": "अश शहीद",
+        "hindiMeaning": "हाज़िर"
+    },
+    {
+        "name": "الْحَقُّ",
+        "transliteration": "Al Haqq",
+        "number": 52,
+        "meaning": "The Truth",
+        "hindiTransliteration": "अल हक",
+        "hindiMeaning": "सच्चा मालिक"
+    },
+    {
+        "name": "الْوَكِيلُ",
+        "transliteration": "Al Wakeel",
+        "number": 53,
+        "meaning": "The Trustee",
+        "hindiTransliteration": "अल वकील",
+        "hindiMeaning": "काम बनाने वाला"
+    },
+    {
+        "name": "الْقَوِيُّ",
+        "transliteration": "Al Qawiyy",
+        "number": 54,
+        "meaning": "The Possessor of all strength",
+        "hindiTransliteration": "अल कवी",
+        "hindiMeaning": "शक्तिशाली"
+    },
+    {
+        "name": "الْمَتِينُ",
+        "transliteration": "Al Mateen",
+        "number": 55,
+        "meaning": "The Forceful",
+        "hindiTransliteration": "अल मतीन",
+        "hindiMeaning": "कुव्वत वाला"
+    },
+    {
+        "name": "الْوَلِيُّ",
+        "transliteration": "Al Waliyy",
+        "number": 56,
+        "meaning": "The Protector",
+        "hindiTransliteration": "अल वली",
+        "hindiMeaning": "हिमायत करने वाला"
+    },
+    {
+        "name": "الْحَمِيدُ",
+        "transliteration": "Al Hameed",
+        "number": 57,
+        "meaning": "The Praised",
+        "hindiTransliteration": "अल हमीद",
+        "hindiMeaning": "खूबियों वाला"
+    },
+    {
+        "name": "الْمُحْصِي",
+        "transliteration": "Al Muhsi",
+        "number": 58,
+        "meaning": "The Appraiser",
+        "hindiTransliteration": "अल मुह्सी",
+        "hindiMeaning": "गिनने वाला"
+    },
+    {
+        "name": "الْمُبْدِئُ",
+        "transliteration": "Al Mubdi",
+        "number": 59,
+        "meaning": "The Originator",
+        "hindiTransliteration": "अल मुब्दी",
+        "hindiMeaning": "पहली बार पैदा करने वाला"
+    },
+    {
+        "name": "الْمُعِيدُ",
+        "transliteration": "Al Mu'eed",
+        "number": 60,
+        "meaning": "The Restorer",
+        "hindiTransliteration": "अल मुईद",
+        "hindiMeaning": "दोबारा पैदा करने वाला"
+    },
+    {
+        "name": "الْمُحْيِي",
+        "transliteration": "Al Muhiy",
+        "number": 61,
+        "meaning": "The Giver of life",
+        "hindiTransliteration": "अल मुहयी",
+        "hindiMeaning": "जिंदा करने वाला"
+    },
+    {
+        "name": "اَلْمُمِيتُ",
+        "transliteration": "Al Mumeet",
+        "number": 62,
+        "meaning": "The Taker of life",
+        "hindiTransliteration": "अल मुमीत",
+        "hindiMeaning": "मारने वाला"
+    },
+    {
+        "name": "الْحَيُّ",
+        "transliteration": "Al Haiyy",
+        "number": 63,
+        "meaning": "The Ever Living",
+        "hindiTransliteration": "अल हय्युल",
+        "hindiMeaning": "जिंदा"
+    },
+    {
+        "name": "الْقَيُّومُ",
+        "transliteration": "Al Qayyoom",
+        "number": 64,
+        "meaning": "The Self Existing",
+        "hindiTransliteration": "अल कय्यूम",
+        "hindiMeaning": "सब को कायम रखने और निभाने वाला"
+    },
+    {
+        "name": "الْوَاجِدُ",
+        "transliteration": "Al Waajid",
+        "number": 65,
+        "meaning": "The Finder",
+        "hindiTransliteration": "अल वाजिद",
+        "hindiMeaning": "हर चीज़ को पाने वाला"
+    },
+    {
+        "name": "الْمَاجِدُ",
+        "transliteration": "Al Maajid",
+        "number": 66,
+        "meaning": "The Glorious",
+        "hindiTransliteration": "अल माजिद",
+        "hindiMeaning": "बुज़ुर्गी और बड़ाई वाला"
+    },
+    {
+        "name": "اَلاَحَدُ / الْواحِد",
+        "transliteration": "Al Ahad / Al Waahid",
+        "number": 67,
+        "meaning": "The One",
+        "hindiTransliteration": "अल अहद/अल वाहिद",
+        "hindiMeaning": "अकेला/एक"
+    },
+    {
+        "name": "الصَّمَدُ",
+        "transliteration": "As Samad",
+        "number": 68,
+        "meaning": "The Supreme Provider",
+        "hindiTransliteration": "अस समद",
+        "hindiMeaning": "बे नियाज़"
+    },
+    {
+        "name": "الْقَادِرُ",
+        "transliteration": "Al Qaadir",
+        "number": 69,
+        "meaning": "The Powerful",
+        "hindiTransliteration": "अल कादिर",
+        "hindiMeaning": "कुदरत रखने वाला"
+    },
+    {
+        "name": "الْمُقْتَدِرُ",
+        "transliteration": "Al Muqtadir",
+        "number": 70,
+        "meaning": "The Creator of all power",
+        "hindiTransliteration": "अल मुक्तदिर",
+        "hindiMeaning": "पूरी कुदरत रखने वाला"
+    },
+    {
+        "name": "الْمُقَدِّمُ",
+        "transliteration": "Al Muqaddim",
+        "number": 71,
+        "meaning": "The Expediter",
+        "hindiTransliteration": "अल मुक़द्दम",
+        "hindiMeaning": "आगे करने वाला"
+    },
+    {
+        "name": "الْمُؤَخِّرُ",
+        "transliteration": "Al Mu’akhir",
+        "number": 72,
+        "meaning": "The Delayer",
+        "hindiTransliteration": "अल मुअख्खर",
+        "hindiMeaning": "पीछे और बाद में रखने वाला"
+    },
+    {
+        "name": "الأوَّلُ",
+        "transliteration": "Al Awwal",
+        "number": 73,
+        "meaning": "The First",
+        "hindiTransliteration": "अल अव्वल",
+        "hindiMeaning": "सब से पहले"
+    },
+    {
+        "name": "الآخِرُ",
+        "transliteration": "Al Aakhir",
+        "number": 74,
+        "meaning": "The Last",
+        "hindiTransliteration": "अल आखिर",
+        "hindiMeaning": "सब के बाद"
+    },
+    {
+        "name": "الظَّاهِرُ",
+        "transliteration": "Az Zaahir",
+        "number": 75,
+        "meaning": "The Manifest",
+        "hindiTransliteration": "अज ज़ाहिर",
+        "hindiMeaning": "स्पष्ट, ज़ाहिर"
+    },
+    {
+        "name": "الْبَاطِنُ",
+        "transliteration": "Al Baatin",
+        "number": 76,
+        "meaning": "The Hidden",
+        "hindiTransliteration": "अल बातिन",
+        "hindiMeaning": "पोशीदा"
+    },
+    {
+        "name": "الْوَالِي",
+        "transliteration": "Al Waali",
+        "number": 77,
+        "meaning": "The Governor",
+        "hindiTransliteration": "अल वाली",
+        "hindiMeaning": "बिगड़ी बनाने वाला"
+    },
+    {
+        "name": "الْمُتَعَالِي",
+        "transliteration": "Al Muta’ali",
+        "number": 78,
+        "meaning": "The Supreme One",
+        "hindiTransliteration": "अल मुताआली",
+        "hindiMeaning": "सब से बलंद व बरतर"
+    },
+    {
+        "name": "الْبَرُّ",
+        "transliteration": "Al Barr",
+        "number": 79,
+        "meaning": "The Doer of Good",
+        "hindiTransliteration": "अल बर",
+        "hindiMeaning": "बड़ा अच्चा सुलूक करने वाला"
+    },
+    {
+        "name": "التَّوَابُ",
+        "transliteration": "At Tawwaab",
+        "number": 80,
+        "meaning": "The Guide to Repentence",
+        "hindiTransliteration": "अत तव्वाब",
+        "hindiMeaning": "सब से ज्यादा कुबूल करने वाला"
+    },
+    {
+        "name": "الْمُنْتَقِمُ",
+        "transliteration": "Al Muntaqim",
+        "number": 81,
+        "meaning": "The Avenger",
+        "hindiTransliteration": "अल मुन्ताकिम",
+        "hindiMeaning": "बदला लेने वाला"
+    },
+    {
+        "name": "العَفُوُّ",
+        "transliteration": "Al Afuww",
+        "number": 82,
+        "meaning": "The Forgiver",
+        "hindiTransliteration": "अल अफुव्व",
+        "hindiMeaning": "बहुत ज्यादा माफ़ करने वाला"
+    },
+    {
+        "name": "الرَّؤُوفُ",
+        "transliteration": "Ar Ra’oof",
+        "number": 83,
+        "meaning": "The Clement",
+        "hindiTransliteration": "अर रऊफ",
+        "hindiMeaning": "बहुत बड़ा मुश्फिक"
+    },
+    {
+        "name": "مَالِكُ الْمُلْكِ",
+        "transliteration": "Maalik Ul Mulk",
+        "number": 84,
+        "meaning": "The Owner / Soverign of All",
+        "hindiTransliteration": "मालिकुल मुल्क",
+        "hindiMeaning": "मुल्कों का मालिक"
+    },
+    {
+        "name": "ذُوالْجَلاَلِ وَالإكْرَامِ",
+        "transliteration": "Dhu Al Jalaali Wa Al Ikraam",
+        "number": 85,
+        "meaning": "Possessor of Majesty and Bounty",
+        "hindiTransliteration": "जुल जलाली वल इकराम",
+        "hindiMeaning": "अजमतो जलाल और इकराम वाला"
+    },
+    {
+        "name": "الْمُقْسِطُ",
+        "transliteration": "Al Muqsit",
+        "number": 86,
+        "meaning": "The Equitable One",
+        "hindiTransliteration": "अल मुक्सित",
+        "hindiMeaning": "अदलो इन्साफ कायम करने वाला"
+    },
+    {
+        "name": "الْجَامِعُ",
+        "transliteration": "Al Jaami'",
+        "number": 87,
+        "meaning": "The Gatherer",
+        "hindiTransliteration": "अल जामिऊ",
+        "hindiMeaning": "सब को जमा करने वाला"
+    },
+    {
+        "name": "الْغَنِيُّ",
+        "transliteration": "Al Ghaniyy",
+        "number": 88,
+        "meaning": "The Rich One",
+        "hindiTransliteration": "अल गनी",
+        "hindiMeaning": "बड़ा बेनियाज़ व बेपरवा"
+    },
+    {
+        "name": "الْمُغْنِي",
+        "transliteration": "Al Mughi",
+        "number": 89,
+        "meaning": "The Enricher",
+        "hindiTransliteration": "अल मुग्नी",
+        "hindiMeaning": "बेनियाज़ व गनी बना देने वाला"
+    },
+    {
+        "name": "اَلْمَانِعُ",
+        "transliteration": "Al Maani'",
+        "number": 90,
+        "meaning": "The Preventer of harm",
+        "hindiTransliteration": "अल मानिऊ",
+        "hindiMeaning": "देने वाला"
+    },
+    {
+        "name": "الضَّارَّ",
+        "transliteration": "Ad Daaarr",
+        "number": 91,
+        "meaning": "The Creator of the harmful",
+        "hindiTransliteration": "अज ज़ार्र",
+        "hindiMeaning": "नुकसान पहुँचाने वाला"
+    },
+    {
+        "name": "النَّافِعُ",
+        "transliteration": "An Naafi’",
+        "number": 92,
+        "meaning": "The Bestower of Benefits",
+        "hindiTransliteration": "अन नाफिऊ",
+        "hindiMeaning": "नफा पहुँचाने वाला"
+    },
+    {
+        "name": "النُّورُ",
+        "transliteration": "An Noor",
+        "number": 93,
+        "meaning": "The Light",
+        "hindiTransliteration": "अन नूर",
+        "hindiMeaning": "सर से पैर तक नूर बख्शने वाला"
+    },
+    {
+        "name": "الْهَادِي",
+        "transliteration": "Al Haadi",
+        "number": 94,
+        "meaning": "The Guider",
+        "hindiTransliteration": "अल हादी",
+        "hindiMeaning": "सीधा रास्ता दिखाने और चलाने वाला"
+    },
+    {
+        "name": "الْبَدِيعُ",
+        "transliteration": "Al Badi'",
+        "number": 95,
+        "meaning": "The Originator",
+        "hindiTransliteration": "अल बदी",
+        "hindiMeaning": "बेमिसाल चीज़ को इजाद करने वाला"
+    },
+    {
+        "name": "اَلْبَاقِي",
+        "transliteration": "Al Baaqi",
+        "number": 96,
+        "meaning": "The Everlasting One",
+        "hindiTransliteration": "अल बाकी",
+        "hindiMeaning": "हमेशा रहने वाला"
+    },
+    {
+        "name": "الْوَارِثُ",
+        "transliteration": "Al Waarith",
+        "number": 97,
+        "meaning": "The Inhertior",
+        "hindiTransliteration": "अल वारिस",
+        "hindiMeaning": "सब के बाद मौजूद रहने वाला"
+    },
+    {
+        "name": "الرَّشِيدُ",
+        "transliteration": "Ar Rasheed",
+        "number": 98,
+        "meaning": "The Most Righteous Guide",
+        "hindiTransliteration": "अर रशीद",
+        "hindiMeaning": "बहुत रहनुमाई करने वाला"
+    },
+    {
+        "name": "الصَّبُورُ",
+        "transliteration": "As Saboor",
+        "number": 99,
+        "meaning": "The Patient One",
+        "hindiTransliteration": "अस सबूर",
+        "hindiMeaning": "बड़े तहम्मुल वाला"
+    }
+]

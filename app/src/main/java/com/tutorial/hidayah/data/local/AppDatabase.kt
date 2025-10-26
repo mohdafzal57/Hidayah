@@ -7,14 +7,14 @@ import androidx.room.RoomDatabase
     entities = [
         PrayerTimingsEntity::class,
         NoteEntity::class,
-        MandatoryPrayersEntity::class
+        PrayerStatusEntity::class
     ],
     version = 1
 )
 abstract class AppDatabase : RoomDatabase() {
 
-    abstract val prayerTimingsDao: PrayerTimingsDao
     abstract fun noteDao(): NoteDao
-    abstract fun mandatoryPrayersDao(): MandatoryPrayersDao
+    abstract fun prayerStatusDao(): PrayerStatusDao
 
+    abstract fun prayerTimingsDao(): PrayerTimingsDao
 }

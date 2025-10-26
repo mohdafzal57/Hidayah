@@ -4,14 +4,11 @@ import android.app.Application
 import android.content.Context
 import androidx.room.Room
 import com.tutorial.hidayah.data.local.AppDatabase
-import com.tutorial.hidayah.data.local.MandatoryPrayersDao
+import com.tutorial.hidayah.data.local.PrayerStatusDao
+import com.tutorial.hidayah.data.local.PrayerTimingsDao
+import com.tutorial.hidayah.data.remote.NetworkMonitor
 import com.tutorial.hidayah.data.remote.PrayerTimingsApi
-import com.tutorial.hidayah.data.repository.MandatoryPrayersRepositoryImpl
-import com.tutorial.hidayah.domain.repository.MandatoryPrayersRepository
-import com.tutorial.hidayah.domain.usecase.GetPrayerStatusByDateUseCase
-import com.tutorial.hidayah.domain.usecase.GetPrayerStatusesUseCase
-import com.tutorial.hidayah.domain.usecase.InsertPrayerStatusesUseCase
-import com.tutorial.hidayah.domain.usecase.UpdatePrayerStatusUseCase
+import com.tutorial.hidayah.data.repository.PrayerRepository
 import com.tutorial.hidayah.utils.DATABASE_NAME
 import dagger.Module
 import dagger.Provides
@@ -58,35 +55,23 @@ object AppModule {
     fun provideNoteDao(database: AppDatabase) = database.noteDao()
 
     @Provides
-    fun provideMandatoryPrayersDao(database: AppDatabase) = database.mandatoryPrayersDao()
+    fun providePrayerStatusDao(database: AppDatabase) = database.prayerStatusDao()
 
     @Provides
-    fun provideRepository(dao: MandatoryPrayersDao): MandatoryPrayersRepository {
-        return MandatoryPrayersRepositoryImpl(dao)
-    }
+    fun providePrayerTimingsDao(database: AppDatabase) = database.prayerTimingsDao()
 
-
+    @Provides
     @Singleton
-    @Provides
-    fun provideGetPrayerStatusByDateUseCase(repository: MandatoryPrayersRepository): GetPrayerStatusByDateUseCase {
-        return GetPrayerStatusByDateUseCase(repository)
-    }
+    fun providePrayerTimingsRepository(
+        api: PrayerTimingsApi,
+        prayerStatusDao: PrayerStatusDao,
+        prayerTimingsDao: PrayerTimingsDao,
+        networkMonitor: NetworkMonitor
+        ): PrayerRepository = PrayerRepository(
+        api = api,
+        prayerStatusDao = prayerStatusDao,
+        prayerTimingsDao = prayerTimingsDao,
+        networkMonitor = networkMonitor
+    )
 
-    @Singleton
-    @Provides
-    fun provideGetPrayerStatusesUseCase(repository: MandatoryPrayersRepository): GetPrayerStatusesUseCase {
-        return GetPrayerStatusesUseCase(repository)
-    }
-
-    @Singleton
-    @Provides
-    fun provideInsertPrayerStatusesUseCase(repository: MandatoryPrayersRepository): InsertPrayerStatusesUseCase {
-        return InsertPrayerStatusesUseCase(repository)
-    }
-
-    @Singleton
-    @Provides
-    fun provideUpdatePrayerStatusUseCase(repository: MandatoryPrayersRepository): UpdatePrayerStatusUseCase {
-        return UpdatePrayerStatusUseCase(repository)
-    }
 }

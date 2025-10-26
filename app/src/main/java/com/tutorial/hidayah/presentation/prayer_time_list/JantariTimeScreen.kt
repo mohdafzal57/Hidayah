@@ -2,6 +2,7 @@ package com.tutorial.hidayah.presentation.prayer_time_list
 
 import android.annotation.SuppressLint
 import android.os.Build
+import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
@@ -31,9 +33,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -44,17 +48,24 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.tutorial.hidayah.R
+import com.tutorial.hidayah.domain.model.PrayerDay
+import com.tutorial.hidayah.domain.model.PrayerName
+import com.tutorial.hidayah.domain.model.PrayerTime
 import com.tutorial.hidayah.domain.model.PrayerTimings
 import com.tutorial.hidayah.presentation.navigation.Screen
-import com.tutorial.hidayah.presentation.screens.home.salahdata.SalahTimes
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
+import java.time.ZoneId
+import java.time.ZonedDateTime
+import java.time.chrono.HijrahDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-
 
 @SuppressLint("NewApi")
 @Composable
@@ -63,79 +74,110 @@ fun PrayerTimingScreen(
     modifier: Modifier = Modifier,
     viewModel: PrayerTimingsViewModel = hiltViewModel(),
 ) {
-    val state = viewModel.state
-
-    LaunchedEffect(state) {
-        while (true) {
-            delay(1000)
-            viewModel.restTimeToNextPrayer()
-        }
-    }
-    val defaultPrayerTime = remember {
-        List(1) {
-            SalahTimes(
-                id = 0,
-                fajr = "--:--", fajrCompleted = false,
-                sunrise = "--:--", sunriseCompleted = false,
-                dhuhr = "--:--", dhuhrCompleted = false,
-                asr = "--:--", asrCompleted = false,
-                maghrib = "--:--", maghribCompleted = false,
-                isha = "--:--", ishaCompleted = false,
-                date = LocalDate.now().toString()
+    val uiState by viewModel.state.collectAsStateWithLifecycle()
+    val state = if (uiState.isLoading) {
+        PrayerTimingsState(
+            days = listOf(
+                PrayerDay(
+                    date = "2025-10-01",
+                    prayers = listOf(
+                        PrayerTime(PrayerName.FAJR, "--:--", false),
+                        PrayerTime(PrayerName.SUNRISE, "--:--", false),
+                        PrayerTime(PrayerName.ZOHR, "--:--", false),
+                        PrayerTime(PrayerName.ASR, "--:--", false),
+                        PrayerTime(PrayerName.SUNSET, "--:--", false),
+                        PrayerTime(PrayerName.MAGHRIB, "--:--", false),
+                        PrayerTime(PrayerName.ISHA, "--:--", false)
+                    )
+                )
             )
-        }
+        )
+    } else {
+        uiState
     }
+
+//    LaunchedEffect(state) {
+//        while (true) {
+//            delay(1000)
+//            viewModel.restTimeToNextPrayer()
+//        }
+//    }
+
     Box(
         modifier = modifier
             .fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
+        val pagerState = rememberPagerState(
+            initialPage = LocalDate.now().dayOfMonth,
+            pageCount = { state.days.size }
+        )
+        LaunchedEffect(state.days.size) {
+            if (state.days.isNotEmpty()) {
+                pagerState.scrollToPage(
+                    (LocalDate.now().dayOfMonth - 1)
+                        .coerceIn(0, state.days.lastIndex)
+                )
+            }
+        }
+        PrayerTimes(
+            pagerState = pagerState,
+            prayerDays = state.days,
+            navController = navController,
+            onEvent = viewModel::onEvent
+        )
+    }
+}
 
-        if (state.prayerTimings.isNotEmpty()) {
-
-            val pagerState = rememberPagerState(
-                initialPage = viewModel.jumpToday() - 1
-            ) { state.prayerTimings.size }
-
-            PrayerTimes(
+@RequiresApi(Build.VERSION_CODES.O)
+@Composable
+fun PrayerTimes(
+    pagerState: PagerState,
+    prayerDays: List<PrayerDay>,
+    navController: NavController,
+    onEvent: (PrayerTimingsEvent) -> Unit,
+) {
+    Box(
+        modifier = Modifier,
+        Alignment.Center
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            PrayerTimeNavigator(
                 pagerState = pagerState,
-                prayerTimes = state.prayerTimings,
                 navController = navController,
-                modifier = Modifier
+                prayerDays = prayerDays,
+                modifier = Modifier.padding(top = 12.dp),
             )
-
-        } else {
-            Box(
-                modifier = Modifier
-                    .padding(horizontal = 16.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                val timings = remember {
-                    listOf(
-                        "Fajr" to "--:--",
-                        "Sunrise" to "--:--",
-                        "Dhuhr" to "--:--",
-                        "Asr" to "--:--",
-                        "Sunset" to "--:--",
-                        "Maghrib" to "--:--",
-                        "Isha" to "--:--"
-                    )
-                }
-                Column(
-                    modifier = modifier.fillMaxWidth()
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier.fillMaxSize()
+            ) { page ->
+                val day = prayerDays[page]
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(8.dp)
                 ) {
-                    timings.forEach { (name, time) ->
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 24.dp, vertical = 2.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .padding(10.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween
-                        ) {
-                            Text(text = name)
-                            Text(text = time)
-                        }
+                    items(day.prayers.size) { index ->
+                        val prayer = day.prayers[index]
+                        PrayerRow(
+                            label = prayer.name.value,
+                            time = toHumanReadableTime(prayer.time),
+                            isNextRowSelected = false,
+                            isTimePassed = false, //isTimePassed(day.date, prayer.time),
+                            isChecked = prayer.isPerformed,
+                            onCheckedChange = {
+                                onEvent(
+                                    PrayerTimingsEvent.FlagPrayer(
+                                        day.date,
+                                        prayer.name,
+                                        it
+                                    )
+                                )
+                            }
+                        )
                     }
                 }
             }
@@ -144,90 +186,49 @@ fun PrayerTimingScreen(
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
-@Composable
-fun PrayerTimes(
-    pagerState: PagerState,
-    prayerTimes: List<PrayerTimings>,
-    navController: NavController,
-    modifier: Modifier = Modifier,
-    viewModel: MandatoryPrayersViewModel = hiltViewModel()
-) {
-    Box(
-        modifier = modifier,
-        Alignment.Center
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            PrayerTimeNavigator(
-                pagerState = pagerState,
-                prayerTodayDate = prayerTimes[pagerState.currentPage]
-                    .date.format(DateTimeFormatter.ofPattern("dd MMM yyyy")),
-                navController = navController,
-                modifier = Modifier.padding(top = 12.dp)
-            )
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.fillMaxSize()
-            ) { page ->
-                PrayerTimeItem(
-                    prayerTimings = prayerTimes[page],
-                    onPrayerStatusChange = {
-//                        viewModel.updatePrayerStatus(it, )
-                    },
-                )
-            }
+private fun isTimePassed(dateStr: String, timeStr: String): Boolean {
+    return try {
+        // 🔹 Extract and clean parts
+        val cleanTime = timeStr.replace(Regex("\\(.*?\\)"), "").trim() // remove (UTC), (IST), etc.
+        val zoneId = when {
+            timeStr.contains("UTC", ignoreCase = true) -> ZoneId.of("UTC")
+            timeStr.contains("IST", ignoreCase = true) -> ZoneId.of("Asia/Kolkata")
+            else -> ZoneId.systemDefault() // fallback
         }
+
+        val prayerDate = LocalDate.parse(dateStr, DateTimeFormatter.ISO_LOCAL_DATE)
+        val prayerTime = LocalTime.parse(cleanTime, DateTimeFormatter.ofPattern("HH:mm"))
+
+        val prayerDateTime = ZonedDateTime.of(prayerDate, prayerTime, zoneId)
+        val currentDateTime = ZonedDateTime.now(zoneId)
+
+        currentDateTime.isAfter(prayerDateTime)
+    } catch (e: Exception) {
+        Log.e("isTimePassed", "Failed to parse date/time: $dateStr $timeStr", e)
+        false // Fallback to false if parsing fails
     }
 }
 
-@RequiresApi(Build.VERSION_CODES.O)
-@Composable
-fun PrayerTimeItem(
-    prayerTimings: PrayerTimings,
-    onPrayerStatusChange : (String) -> Unit,
-    viewModel: PrayerTimingsViewModel = hiltViewModel(),
-) {
-    val nextDateTime = viewModel.getNextPrayerTime()
-
-    val timings = remember(prayerTimings) {
-        listOf(
-            "Fajr" to prayerTimings.fajr,
-            "Sunrise" to prayerTimings.sunrise,
-            "Dhuhr" to prayerTimings.dhuhr,
-            "Asr" to prayerTimings.asr,
-            "Sunset" to prayerTimings.sunset,
-            "Maghrib" to prayerTimings.maghrib,
-            "Isha" to prayerTimings.isha
-        )
-    }
-    Column(
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        timings.forEach { (name, time) ->
-            val currentDateTime = LocalDateTime.of(prayerTimings.date, time)
-
-            PrayerRow(
-                label = name,
-                time = time?.format(DateTimeFormatter.ofPattern("hh:mm a", Locale.ENGLISH))
-                    ?.uppercase() ?: "00:00",
-                isNextRowSelected = currentDateTime.isEqual(nextDateTime),
-                onCheckedChange = { onPrayerStatusChange(it) },
-            )
-        }
-    }
+fun getHijrahDate(): String {
+    val hijrahDate = HijrahDate.now()
+    val formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy G")
+    return formatter.format(hijrahDate)
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun PrayerTimeNavigator(
     pagerState: PagerState,
-    prayerTodayDate: String,
     navController: NavController,
     modifier: Modifier = Modifier,
-    viewModel: PrayerTimingsViewModel = hiltViewModel(),
+    prayerDays: List<PrayerDay>,
 ) {
     val scope = rememberCoroutineScope()
+    val hijriDate = if (prayerDays.size > 1) {
+        prayerDays[pagerState.currentPage].date
+    } else {
+        getHijrahDate()
+    }
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -249,11 +250,17 @@ fun PrayerTimeNavigator(
                     .clickable(
                         interactionSource = null,
                         indication = null
-                    ) { viewModel.onEvent(PrayerTimingsEvent.ScrollLeft, pagerState, scope) }
+                    ) {
+                        scope.launch {
+                            if (!pagerState.isScrollInProgress) {
+                                pagerState.animateScrollToPage(pagerState.currentPage - 1)
+                            }
+                        }
+                    }
                     .padding(4.dp)
             )
             Text(
-                text = prayerTodayDate,
+                text = hijriDate,
                 modifier = Modifier
                     .padding(4.dp)
                     .clickable {
@@ -262,7 +269,7 @@ fun PrayerTimeNavigator(
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (pagerState.currentPage != viewModel.jumpToday() - 1) {
+            if (pagerState.currentPage != LocalDate.now().dayOfMonth - 1) {
                 Text(
                     "Today", fontSize = MaterialTheme.typography.bodyMedium.fontSize,
                     modifier = Modifier
@@ -276,11 +283,9 @@ fun PrayerTimeNavigator(
                             interactionSource = null,
                             indication = null
                         ) {
-                            viewModel.onEvent(
-                                PrayerTimingsEvent.ScrollToToday,
-                                pagerState,
-                                scope
-                            )
+                            scope.launch {
+                                pagerState.animateScrollToPage(LocalDate.now().dayOfMonth - 1)
+                            }
                         },
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -298,7 +303,13 @@ fun PrayerTimeNavigator(
                     .clickable(
                         interactionSource = null,
                         indication = null
-                    ) { viewModel.onEvent(PrayerTimingsEvent.ScrollRight, pagerState, scope) }
+                    ) {
+                        scope.launch {
+                            if (!pagerState.isScrollInProgress) {
+                                pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                            }
+                        }
+                    }
                     .padding(4.dp)
             )
         }
@@ -306,14 +317,14 @@ fun PrayerTimeNavigator(
 }
 
 
-
 @Composable
 fun PrayerRow(
     label: String,
     time: String,
     isNextRowSelected: Boolean,
-    isChecked: Boolean = false,
-    onCheckedChange: (String) -> Unit,
+    isTimePassed: Boolean,
+    isChecked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
 ) {
     val isEnable = remember(label) { label !in listOf("Sunrise", "Sunset") }
     val checkBoxColor by rememberUpdatedState(
@@ -336,12 +347,17 @@ fun PrayerRow(
         Color.Transparent
     }
 
+    var showToast by remember { mutableStateOf(false) }
     val context = LocalContext.current
-    fun unableToChange() {
-        Toast.makeText(
-            context, "Unable to record because $label is not started",
-            Toast.LENGTH_SHORT
-        ).show()
+
+    LaunchedEffect(showToast) {
+        if (showToast) {
+            Toast.makeText(
+                context, "Unable to record because $label is not started",
+                Toast.LENGTH_SHORT
+            ).show()
+            showToast = !showToast
+        }
     }
 
     Row(
@@ -362,13 +378,13 @@ fun PrayerRow(
             Text(time, color = MaterialTheme.colorScheme.onBackground)
             Spacer(modifier = Modifier.width(8.dp))
             Box(
-                modifier =  Modifier.clickable { onCheckedChange(label) } /*when {
-                    isEnable && *//*time.isBefore(LocalTime.now())*//* false -> {
-
+                modifier = Modifier.clickable {
+                    if (isEnable && !isTimePassed) {
+                        onCheckedChange(!isChecked)
+                    } else if (isTimePassed) {
+                        showToast = true
                     }
-
-                    else -> Modifier.clickable { unableToChange() }
-                }*/,
+                },
                 contentAlignment = Alignment.Center
             ) {
                 Box(
@@ -388,5 +404,31 @@ fun PrayerRow(
                 }
             }
         }
+    }
+}
+
+fun toHumanReadableTime(input: String): String {
+    return try {
+        // 🔹 Extract and clean parts
+        val cleanTime = input.replace(Regex("\\(.*?\\)"), "").trim() // remove (UTC), (IST), etc.
+        val zoneId = when {
+            input.contains("UTC", ignoreCase = true) -> ZoneId.of("UTC")
+            input.contains("IST", ignoreCase = true) -> ZoneId.of("Asia/Kolkata")
+            else -> ZoneId.systemDefault() // fallback
+        }
+
+        // 🔹 Parse input time
+        val parsedLocalTime = LocalTime.parse(cleanTime, DateTimeFormatter.ofPattern("HH:mm"))
+
+        // 🔹 Create ZonedDateTime using detected zone
+        val zoned = ZonedDateTime.of(LocalDate.now(), parsedLocalTime, zoneId)
+
+        // 🔹 Convert to system’s local timezone
+        val localZoned = zoned.withZoneSameInstant(ZoneId.systemDefault())
+
+        // 🔹 Format into human-readable 12-hour format
+        localZoned.format(DateTimeFormatter.ofPattern("hh:mm a", Locale.getDefault()))
+    } catch (e: Exception) {
+        input // fallback if parsing fails
     }
 }

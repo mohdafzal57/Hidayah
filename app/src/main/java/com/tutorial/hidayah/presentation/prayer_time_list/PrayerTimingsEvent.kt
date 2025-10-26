@@ -1,8 +1,8 @@
 package com.tutorial.hidayah.presentation.prayer_time_list
 
-sealed class PrayerTimingsEvent {
-    data object ScrollLeft : PrayerTimingsEvent()
-    data object ScrollRight : PrayerTimingsEvent()
-    data object ScrollToToday: PrayerTimingsEvent()
-    data object togglePrayerStatus: PrayerTimingsEvent()
+import com.tutorial.hidayah.domain.model.PrayerName
+
+sealed interface PrayerTimingsEvent {
+    object LoadTimings : PrayerTimingsEvent
+    data class FlagPrayer(val date: String, val prayerName: PrayerName, val isPerformed: Boolean) : PrayerTimingsEvent
 }

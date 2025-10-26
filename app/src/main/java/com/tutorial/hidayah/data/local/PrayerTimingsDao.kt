@@ -14,7 +14,7 @@ interface PrayerTimingsDao {
     )
 
     @Query("SELECT * FROM prayer_times")
-    fun getPrayerTimings(): List<PrayerTimingsEntity>
+    suspend fun getPrayerTimings(): List<PrayerTimingsEntity>
 
     @Query("DELETE FROM prayer_times")
     suspend fun clearPrayerTimings()

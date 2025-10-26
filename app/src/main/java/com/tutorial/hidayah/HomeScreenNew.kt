@@ -54,6 +54,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.tutorial.hidayah.presentation.navigation.Screen
 import com.tutorial.hidayah.presentation.prayer_time_list.PrayerTimingsViewModel
 import com.tutorial.hidayah.presentation.screens.hadees.DuaSection
 import com.tutorial.hidayah.presentation.screens.home.HomeSheetContent
@@ -231,7 +232,11 @@ private fun JantariTimingBoxContainer(
             .alpha(0.8f)
             .height(380.dp)
     ) {
-        PrayerTimingScreen(navController = navController)
+        PrayerTimingScreen(
+            navigateToCalenderScreen = {
+                navController.navigate(Screen.HomeScreens.CalendarScreen.hRoute)
+            }
+        )
     }
 }
 

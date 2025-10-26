@@ -56,6 +56,11 @@ import com.tutorial.hidayah.domain.model.PrayerName
 import com.tutorial.hidayah.domain.model.PrayerTime
 import com.tutorial.hidayah.domain.model.PrayerTimings
 import com.tutorial.hidayah.presentation.navigation.Screen
+import com.tutorial.hidayah.utils.getHijrahDate
+import com.tutorial.hidayah.utils.hasDateTimePassed
+import com.tutorial.hidayah.utils.hasNextRowSelected
+import com.tutorial.hidayah.utils.isTimePassed
+import com.tutorial.hidayah.utils.toHumanReadableTime
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -70,8 +75,7 @@ import java.util.Locale
 @SuppressLint("NewApi")
 @Composable
 fun PrayerTimingScreen(
-    navController: NavController,
-    modifier: Modifier = Modifier,
+    navigateToCalenderScreen: () -> Unit,
     viewModel: PrayerTimingsViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.state.collectAsStateWithLifecycle()
@@ -104,8 +108,7 @@ fun PrayerTimingScreen(
 //    }
 
     Box(
-        modifier = modifier
-            .fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         val pagerState = rememberPagerState(
@@ -123,7 +126,7 @@ fun PrayerTimingScreen(
         PrayerTimes(
             pagerState = pagerState,
             prayerDays = state.days,
-            navController = navController,
+            navigateToCalenderScreen = navigateToCalenderScreen,
             onEvent = viewModel::onEvent
         )
     }
@@ -134,7 +137,7 @@ fun PrayerTimingScreen(
 fun PrayerTimes(
     pagerState: PagerState,
     prayerDays: List<PrayerDay>,
-    navController: NavController,
+    navigateToCalenderScreen: () -> Unit,
     onEvent: (PrayerTimingsEvent) -> Unit,
 ) {
     Box(
@@ -146,7 +149,7 @@ fun PrayerTimes(
         ) {
             PrayerTimeNavigator(
                 pagerState = pagerState,
-                navController = navController,
+                navigateToCalenderScreen = navigateToCalenderScreen,
                 prayerDays = prayerDays,
                 modifier = Modifier.padding(top = 12.dp),
             )
@@ -166,16 +169,10 @@ fun PrayerTimes(
                             label = prayer.name.value,
                             time = toHumanReadableTime(prayer.time),
                             isNextRowSelected = false,
-                            isTimePassed = false, //isTimePassed(day.date, prayer.time),
+                            isTimePassed = !hasDateTimePassed(day.date, prayer.time), //isTimePassed(day.date, prayer.time),
                             isChecked = prayer.isPerformed,
                             onCheckedChange = {
-                                onEvent(
-                                    PrayerTimingsEvent.FlagPrayer(
-                                        day.date,
-                                        prayer.name,
-                                        it
-                                    )
-                                )
+                                onEvent(PrayerTimingsEvent.FlagPrayer(day.date, prayer.name, it))
                             }
                         )
                     }
@@ -186,40 +183,10 @@ fun PrayerTimes(
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
-private fun isTimePassed(dateStr: String, timeStr: String): Boolean {
-    return try {
-        // 🔹 Extract and clean parts
-        val cleanTime = timeStr.replace(Regex("\\(.*?\\)"), "").trim() // remove (UTC), (IST), etc.
-        val zoneId = when {
-            timeStr.contains("UTC", ignoreCase = true) -> ZoneId.of("UTC")
-            timeStr.contains("IST", ignoreCase = true) -> ZoneId.of("Asia/Kolkata")
-            else -> ZoneId.systemDefault() // fallback
-        }
-
-        val prayerDate = LocalDate.parse(dateStr, DateTimeFormatter.ISO_LOCAL_DATE)
-        val prayerTime = LocalTime.parse(cleanTime, DateTimeFormatter.ofPattern("HH:mm"))
-
-        val prayerDateTime = ZonedDateTime.of(prayerDate, prayerTime, zoneId)
-        val currentDateTime = ZonedDateTime.now(zoneId)
-
-        currentDateTime.isAfter(prayerDateTime)
-    } catch (e: Exception) {
-        Log.e("isTimePassed", "Failed to parse date/time: $dateStr $timeStr", e)
-        false // Fallback to false if parsing fails
-    }
-}
-
-fun getHijrahDate(): String {
-    val hijrahDate = HijrahDate.now()
-    val formatter = DateTimeFormatter.ofPattern("dd MMMM yyyy G")
-    return formatter.format(hijrahDate)
-}
-
-@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun PrayerTimeNavigator(
     pagerState: PagerState,
-    navController: NavController,
+    navigateToCalenderScreen: () -> Unit,
     modifier: Modifier = Modifier,
     prayerDays: List<PrayerDay>,
 ) {
@@ -263,9 +230,7 @@ fun PrayerTimeNavigator(
                 text = hijriDate,
                 modifier = Modifier
                     .padding(4.dp)
-                    .clickable {
-                        navController.navigate(Screen.HomeScreens.CalendarScreen.hRoute)
-                    }
+                    .clickable { navigateToCalenderScreen() }
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -404,31 +369,5 @@ fun PrayerRow(
                 }
             }
         }
-    }
-}
-
-fun toHumanReadableTime(input: String): String {
-    return try {
-        // 🔹 Extract and clean parts
-        val cleanTime = input.replace(Regex("\\(.*?\\)"), "").trim() // remove (UTC), (IST), etc.
-        val zoneId = when {
-            input.contains("UTC", ignoreCase = true) -> ZoneId.of("UTC")
-            input.contains("IST", ignoreCase = true) -> ZoneId.of("Asia/Kolkata")
-            else -> ZoneId.systemDefault() // fallback
-        }
-
-        // 🔹 Parse input time
-        val parsedLocalTime = LocalTime.parse(cleanTime, DateTimeFormatter.ofPattern("HH:mm"))
-
-        // 🔹 Create ZonedDateTime using detected zone
-        val zoned = ZonedDateTime.of(LocalDate.now(), parsedLocalTime, zoneId)
-
-        // 🔹 Convert to system’s local timezone
-        val localZoned = zoned.withZoneSameInstant(ZoneId.systemDefault())
-
-        // 🔹 Format into human-readable 12-hour format
-        localZoned.format(DateTimeFormatter.ofPattern("hh:mm a", Locale.getDefault()))
-    } catch (e: Exception) {
-        input // fallback if parsing fails
     }
 }

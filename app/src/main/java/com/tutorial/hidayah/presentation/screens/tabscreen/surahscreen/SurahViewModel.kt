@@ -23,10 +23,12 @@ class SurahViewModel @Inject constructor(
     private val _ayahs2 = MutableStateFlow<List<AyahItem>>(emptyList())
     val ayahs: StateFlow<List<AyahItem>> = _ayahs2.asStateFlow()
 
-    fun ayahInfo(): String = if (emptyList<AyahItem>() != _ayahs2.value)
-        "Juz " + _ayahs2.value[0].juzId + ", " + "Hizb " + _ayahs2.value[0].hizbId
-     else
-        "Kuch Ayah nahi yarr"
+    fun ayahInfo(): String {
+        return if (_ayahs2.value.isNotEmpty())
+            "Juz " + _ayahs2.value[0].juzId + ", " + "Hizb " + _ayahs2.value[0].hizbId
+        else
+            "Kuch Ayah nahi hai yarr"
+    }
 
 
 

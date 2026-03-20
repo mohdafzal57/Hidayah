@@ -21,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -127,6 +128,30 @@ fun NoteScreen(
                     verticalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.semantics { traversalIndex = 1f }
                 ) {
+                    item {
+                        if (queryNotes.isEmpty()) {
+                            Box(
+                                modifier = Modifier
+                                    .fillParentMaxSize()
+                                    .padding(bottom = 100.dp), // Adjust padding to center it better visually
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Column(
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.EditNote,
+                                        contentDescription = "No notes",
+                                        modifier = Modifier.size(120.dp),
+                                        tint = Color.Gray.copy(alpha = 0.5f)
+                                    )
+                                    Text(text = "No notes found",
+                                        color = Color.Gray.copy(alpha = 0.7f))
+                                }
+                            }
+                        }
+                    }
                     items(queryNotes) { note ->
                         NoteItem(
                             noteEntity = note,

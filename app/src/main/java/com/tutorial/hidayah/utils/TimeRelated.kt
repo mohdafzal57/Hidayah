@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.annotation.RequiresApi
 import com.tutorial.hidayah.domain.model.PrayerTime
 import com.tutorial.hidayah.presentation.prayer_time_list.PrayerTimingsState
+import com.tutorial.hidayah.presentation.prayer_time_list.TAG
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -99,31 +100,40 @@ fun hasDateTimePassed(dateString: String, timeString: String): Boolean {
 }
 
 fun findNextPrayer(state: PrayerTimingsState): PrayerTime? {
+    if (state.days[0].prayers[0].time.contains("--")) return null
+
     val zone = ZoneId.of("Asia/Kolkata")
-    val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm", Locale.ENGLISH)
     val now = ZonedDateTime.now(zone)
 
-    // Flatten all prayers with their actual ZonedDateTime
-    val allPrayers = state.days.flatMap { day ->
-        day.prayers.mapNotNull { prayer ->
-            // Skip placeholder times like "--:--"
-            if (prayer.time.contains("--")) return@mapNotNull null
+    val dateFormatter = DateTimeFormatter.ofPattern("dd MMM yyyy", Locale.ENGLISH)
+    val timeFormatter = DateTimeFormatter.ofPattern("HH:mm '(IST)'", Locale.ENGLISH)
 
-            try {
-                val dateTime = LocalDateTime.parse("${day.date} ${prayer.time}", formatter)
-                    .atZone(zone)
-                dateTime to prayer
-            } catch (e: Exception) {
-                null // Skip unparsable ones
-            }
+    // Flatten all prayers into a list of (PrayerTime, ZonedDateTime)
+    val allPrayers = state.days.flatMap { day ->
+        val date = try {
+            LocalDate.parse(day.date, dateFormatter)
+        } catch (e: Exception) {
+            null
         }
+
+        if (date != null) {
+            day.prayers.mapNotNull { prayer ->
+                try {
+                    val localTime = LocalTime.parse(prayer.time, timeFormatter)
+                    val dateTime = ZonedDateTime.of(date, localTime, zone)
+                    prayer to dateTime
+                } catch (e: Exception) {
+                    null
+                }
+            }
+        } else emptyList()
     }
 
-    // Find the first prayer whose time is after now
-    val nextPrayer = allPrayers
-        .filter { (time, _) -> time.isAfter(now) }
-        .minByOrNull { (time, _) -> time.toInstant() }
-        ?.second
+    // Sort all prayers by time (important if API is unsorted)
+    val sortedPrayers = allPrayers.sortedBy { it.second }
 
-    return nextPrayer
+    // Find the *first* prayer whose time is after current time
+    return sortedPrayers.firstOrNull { (_, prayerDateTime) ->
+        prayerDateTime.isAfter(now)
+    }?.first
 }

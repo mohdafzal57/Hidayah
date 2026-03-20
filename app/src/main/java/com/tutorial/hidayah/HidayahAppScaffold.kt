@@ -7,8 +7,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.interaction.Interaction
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -27,46 +25,23 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.tutorial.hidayah.presentation.navigation.NavGraph
+import com.tutorial.hidayah.presentation.navigation.HidayahAppNavGraph
 import com.tutorial.hidayah.presentation.navigation.screenInbottom
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.emptyFlow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainView(
+fun HidayahAppScaffold(
     navController: NavController,
 ) {
     val entry by navController.currentBackStackEntryAsState()
     val currentDestination = entry?.destination
     val currentRoute = currentDestination?.route
-    val bottomBarRoutes = screenInbottom
     val isBottomBarVisible = currentRoute in screenInbottom.map { it.bRoute }
 
 
     Scaffold(
-        containerColor = Color.Transparent,
-//        topBar = { TopBar(navController, currentRoute) },
-//        topBar = {
-//            when{
-//                currentRoute in listOf("99_names2","99_names", "jantari","dua") ->
-//                    TopAppBar(
-//                        title = {
-//                            Text(currentRoute.toString())
-//                        },
-//                        navigationIcon = {
-//                            IconButton(onClick = { navController.popBackStack() }) {
-//                                Icon(
-//                                    Icons.AutoMirrored.Default.KeyboardArrowLeft,
-//                                    contentDescription = null, tint = Color.Black,
-//                                )
-//                            }
-//                        }
-//                    )
-//            }
-//        },
         bottomBar = {
-            when{
+            when {
                 currentRoute in screenInbottom.map { it.bRoute } -> {
                     BottomBar(navController, currentRoute)
                 }
@@ -79,21 +54,20 @@ fun MainView(
                 BottomBar(navController, currentRoute)
             }
         },
-    ) { it.calculateTopPadding()
-        NavGraph(navController)
+    ) {
+        it.calculateTopPadding()
+        HidayahAppNavGraph(navController)
     }
-//    NavGraph(navController)
-
 }
+
 @Composable
 fun BottomBar(navController: NavController, currentRoute: String?) {
-//    if (currentRoute == "home" || currentRoute == "me" || currentRoute == "ummah" || currentRoute == "quran")
     BottomAppBar(
         containerColor = MaterialTheme.colorScheme.background,
     ) {
         NavigationBar(
             containerColor = Color.Transparent,
-            ) {
+        ) {
             screenInbottom.forEach { screen ->
                 val isSelected = currentRoute == screen.bRoute
                 val iconColor by animateColorAsState(
@@ -101,7 +75,6 @@ fun BottomBar(navController: NavController, currentRoute: String?) {
                 )
                 val alpha by animateFloatAsState(if (isSelected) 1f else 0.6f, label = "")
                 NavigationBarItem(
-                    interactionSource = NoRippleInteractionSource(),
                     enabled = true,
                     colors = NavigationBarItemDefaults.colors(
                         indicatorColor = Color.Transparent,
@@ -144,14 +117,4 @@ fun BottomBar(navController: NavController, currentRoute: String?) {
             }
         }
     }
-}
-// NO RIPPLE EFFECT!!..IMPORTANT..!!!
-class NoRippleInteractionSource : MutableInteractionSource {
-
-    override val interactions: Flow<Interaction> = emptyFlow()
-
-    override suspend fun emit(interaction: Interaction) {}
-
-    override fun tryEmit(interaction: Interaction) = true
-
 }

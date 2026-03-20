@@ -2,7 +2,6 @@ package com.tutorial.hidayah.presentation.prayer_time_list
 
 import android.annotation.SuppressLint
 import android.os.Build
-import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Image
@@ -49,28 +48,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
 import com.tutorial.hidayah.R
 import com.tutorial.hidayah.domain.model.PrayerDay
 import com.tutorial.hidayah.domain.model.PrayerName
 import com.tutorial.hidayah.domain.model.PrayerTime
-import com.tutorial.hidayah.domain.model.PrayerTimings
-import com.tutorial.hidayah.presentation.navigation.Screen
+import com.tutorial.hidayah.utils.findNextPrayer
 import com.tutorial.hidayah.utils.getHijrahDate
 import com.tutorial.hidayah.utils.hasDateTimePassed
-import com.tutorial.hidayah.utils.hasNextRowSelected
-import com.tutorial.hidayah.utils.isTimePassed
 import com.tutorial.hidayah.utils.toHumanReadableTime
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.time.LocalDate
-import java.time.LocalDateTime
-import java.time.LocalTime
-import java.time.ZoneId
-import java.time.ZonedDateTime
-import java.time.chrono.HijrahDate
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 @SuppressLint("NewApi")
 @Composable
@@ -82,23 +69,13 @@ fun PrayerTimingScreen(
     val state = if (uiState.isLoading) {
         PrayerTimingsState(
             days = listOf(
-                PrayerDay(
-                    date = "2025-10-01",
-                    prayers = listOf(
-                        PrayerTime(PrayerName.FAJR, "--:--", false),
-                        PrayerTime(PrayerName.SUNRISE, "--:--", false),
-                        PrayerTime(PrayerName.ZOHR, "--:--", false),
-                        PrayerTime(PrayerName.ASR, "--:--", false),
-                        PrayerTime(PrayerName.SUNSET, "--:--", false),
-                        PrayerTime(PrayerName.MAGHRIB, "--:--", false),
-                        PrayerTime(PrayerName.ISHA, "--:--", false)
-                    )
-                )
-            )
-        )
-    } else {
-        uiState
-    }
+            PrayerDay(
+            date = "2025-10-01",
+            prayers = PrayerName.entries.map {
+                PrayerTime(it, "--:--", false)
+            }
+        )))
+    } else uiState
 
 //    LaunchedEffect(state) {
 //        while (true) {
@@ -165,11 +142,16 @@ fun PrayerTimes(
                 ) {
                     items(day.prayers.size) { index ->
                         val prayer = day.prayers[index]
+                        val nextPrayerToBeDone =
+                            findNextPrayer(PrayerTimingsState(days = prayerDays))
+                        val isNextRowSelected = if (nextPrayerToBeDone != null) {
+                            nextPrayerToBeDone.time == prayer.time && nextPrayerToBeDone.name == prayer.name
+                        } else false
                         PrayerRow(
                             label = prayer.name.value,
                             time = toHumanReadableTime(prayer.time),
-                            isNextRowSelected = false,
-                            isTimePassed = !hasDateTimePassed(day.date, prayer.time), //isTimePassed(day.date, prayer.time),
+                            isNextRowSelected = isNextRowSelected,
+                            isTimePassed = !hasDateTimePassed(day.date, prayer.time),
                             isChecked = prayer.isPerformed,
                             onCheckedChange = {
                                 onEvent(PrayerTimingsEvent.FlagPrayer(day.date, prayer.name, it))

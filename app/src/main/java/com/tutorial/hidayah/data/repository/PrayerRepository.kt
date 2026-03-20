@@ -4,6 +4,8 @@ import com.tutorial.hidayah.data.local.PrayerStatusDao
 import com.tutorial.hidayah.data.local.PrayerStatusEntity
 import com.tutorial.hidayah.data.local.PrayerTimingsDao
 import com.tutorial.hidayah.data.local.PrayerTimingsEntity
+import com.tutorial.hidayah.data.mapper.toPrayerTimingsEntity
+import com.tutorial.hidayah.data.mapper.toPrayerDay
 import com.tutorial.hidayah.data.remote.NetworkMonitor
 import com.tutorial.hidayah.data.remote.PrayerTimingsApi
 import com.tutorial.hidayah.data.remote.dto.PrayerData
@@ -57,18 +59,7 @@ class PrayerRepository @Inject constructor(
                 return@flow
             }
 
-            val timings = networkData.map { item ->
-                PrayerTimingsEntity(
-                    date = item.date.readable,
-                    fajr = item.timings.fajr ?: "",
-                    sunrise = item.timings.sunrise ?: "",
-                    dhuhr = item.timings.dhuhr ?: "",
-                    asr = item.timings.asr ?: "",
-                    sunset = item.timings.sunset ?: "",
-                    maghrib = item.timings.maghrib ?: "",
-                    isha = item.timings.isha ?: ""
-                )
-            }
+            val timings = networkData.map { it.toPrayerTimingsEntity() }
 
             prayerTimingsDao.clearPrayerTimings()
             prayerTimingsDao.insertPrayerTimings(timings)
@@ -128,32 +119,4 @@ class PrayerRepository @Inject constructor(
 
         prayerStatusDao.upsertPrayerStatus(updated)
     }
-}
-
-fun PrayerData.toPrayerDay(status: PrayerStatusEntity): PrayerDay {
-    return PrayerDay(
-        date = date.readable,
-        prayers = listOf(
-            PrayerTime(PrayerName.FAJR, timings.fajr ?: "", status.isFajrPerformed),
-            PrayerTime(PrayerName.SUNRISE, timings.sunrise ?: "", false),
-            PrayerTime(PrayerName.ZOHR, timings.dhuhr ?: "", status.isDhuhrPerformed),
-            PrayerTime(PrayerName.ASR, timings.asr ?: "", status.isAsrPerformed),
-            PrayerTime(PrayerName.SUNSET, timings.sunset ?: "", false),
-            PrayerTime(PrayerName.MAGHRIB, timings.maghrib ?: "", status.isMaghribPerformed),
-            PrayerTime(PrayerName.ISHA, timings.isha ?: "", status.isIshaPerformed)
-        )
-    )
-}
-
-fun PrayerTimingsEntity.toPrayerDay(status: PrayerStatusEntity): PrayerDay {
-    return PrayerDay(
-        date = date,
-        prayers = listOf(
-            PrayerTime(PrayerName.FAJR, fajr, status.isFajrPerformed),
-            PrayerTime(PrayerName.ZOHR, dhuhr, status.isDhuhrPerformed),
-            PrayerTime(PrayerName.ASR, asr, status.isAsrPerformed),
-            PrayerTime(PrayerName.MAGHRIB, maghrib, status.isMaghribPerformed),
-            PrayerTime(PrayerName.ISHA, isha, status.isIshaPerformed)
-        )
-    )
 }

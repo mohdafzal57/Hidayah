@@ -1,42 +1,5 @@
 package com.tutorial.hidayah.presentation.screens.tabscreen.surahscreen
 
-/*
-@Composable
-fun SurahScreen(viewModel: SurahViewModel,navController: NavHostController) {
-    val surahListState by viewModel.surahListState.observeAsState(SurahListState())
-
-    Box(
-        modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        when {
-            surahListState.isLoading -> {
-                // Show loading indicator
-                CircularProgressIndicator()
-            }
-
-            surahListState.error != null -> {
-                // Show error message
-                Text("Error: ${surahListState.error}")
-            }
-
-            surahListState.surahList != null -> {
-                // Display the list of surahs
-                LazyColumn() {
-                    items(surahListState.surahList!!.data) { surah ->
-                        SurahListItem(surah){
-                            viewModel.fetchSurah(surah.number)
-                            navController.navigate(Screen.TabScreen.Surah.tRoute )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-*/
-
-
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -55,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -98,7 +62,7 @@ fun SurahScreen(
                 shape = RoundedCornerShape(cornerRadius.value.dp)
                 clip = true
             }
-            .background(Color.White),
+            .background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center
     ) {
         LazyColumn {

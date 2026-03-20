@@ -53,6 +53,9 @@ kapt {
 }
 
 dependencies {
+    implementation("org.xerial:sqlite-jdbc:3.45.1.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
+
     implementation ("com.caverock:androidsvg:1.4")
     implementation("androidx.compose.material:material-icons-extended")
 
